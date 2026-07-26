@@ -1,0 +1,20 @@
+# Java
+**/target/
+*.class
+hs_err_pid*
+replay_pid*
+
+# Ballerina
+**/generated/
+**/Config.toml
+
+# Go
+**/token-bench-target
+*.exe
+*.exe~
+*.test
+*.out
+
+# Logs
+*.log
+*.jsonl

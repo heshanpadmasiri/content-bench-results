@@ -1,0 +1,8 @@
+[package]
+org = "heshanp"
+name = "ballerina_claim_check_claude_3625164753"
+version = "0.1.0"
+distribution = "2201.13.0"
+
+[build-options]
+observabilityIncluded = true

@@ -1,0 +1,9 @@
+[project]
+name = "token-bench-target"
+version = "0.1.0"
+description = "Claim Check pattern HTTP services"
+requires-python = ">=3.12"
+dependencies = [
+    "redis>=5.0.0",
+    "requests>=2.31.0",
+]
