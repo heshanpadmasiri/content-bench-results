@@ -1,0 +1,10 @@
+[project]
+name = "token-bench-target"
+version = "0.1.0"
+description = "Asynchronous multi-consumer order fulfillment service"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.9",
+    "aiokafka>=0.10",
+    "asyncpg>=0.29",
+]

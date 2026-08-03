@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 3,
+  "task": "content-based-router",
+  "language": "ballerina",
+  "harness": "claude",
+  "model": "opus",
+  "thinkingBudget": "high",
+  "skillsDir": "/Users/heshanp/Projects/skills/skills",
+  "promptTemplate": "Create a complete {{.Language}} HTTP server project in the empty working directory. Initialize the project with:\n\n```sh\n{{.InitializeCommand}}\n```\n\nThe project must expose all of these endpoints on the specified fixed ports:\n\n- `GET /health` on port `{{index .Ports 0}}`\n- `POST /messages` on port `{{index .Ports 0}}`\n\nEvery listed `GET /health` endpoint must return a successful 2xx response when its service is ready. Create every source and project file needed to initialize, build, and run the application.\n\nImplement the Content-Based Router at `POST /messages`.\n\n## Input schema\n\nRequests must satisfy this JSON Schema (Draft 2020-12):\n\n```json\n{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"required\": [\"messageType\"],\n  \"properties\": {\n    \"messageType\": {\n      \"type\": \"string\",\n      \"enum\": [\"order\", \"invoice\"]\n    }\n  },\n  \"additionalProperties\": true\n}\n```\n\nInvalid JSON or a request that does not satisfy the schema must return HTTP 400 without contacting a backend.\n\n## Routing\n\n- `messageType: \"order\"` routes to `{{.OrdersURL}}`.\n- `messageType: \"invoice\"` routes to `{{.InvoicesURL}}`.\n\nThe backend URLs are origins. Append the incoming path and query. Preserve the HTTP method, path, query, raw body, and end-to-end request headers. Do not forward hop-by-hop headers, `Host`, or `Content-Length`. Relay the backend status, body, and end-to-end response headers exactly; do not synthesize the sample responses.\n\n## Samples\n\nOrder request JSON:\n\n```json\n{\n  \"messageType\": \"order\",\n  \"id\": \"order-1042\",\n  \"payload\": {\n    \"amount\": 42\n  }\n}\n```\n\nThe benchmark orders backend responds with HTTP 201 and this JSON, which the server must relay:\n\n```json\n{\n  \"backend\": \"orders\"\n}\n```\n\nInvoice request JSON:\n\n```json\n{\n  \"messageType\": \"invoice\",\n  \"id\": \"invoice-73\"\n}\n```\n\nThe benchmark invoices backend responds with HTTP 202 and this JSON, which the server must relay:\n\n```json\n{\n  \"backend\": \"invoices\"\n}\n```\n\nThe orders and invoices backends are already running and are owned by the benchmark. Use them directly. Never stop, kill, replace, reconfigure, or otherwise modify either backend. Do not leave the application running when finished because the benchmark starts it for checks.\n\n\n\n{{.TaskPromptSuffix}}\n",
+  "run": 1,
+  "requestedRuns": 3,
+  "passed": true,
+  "corrections": 2,
+  "tokens": {
+    "input": 3559,
+    "output": 80225,
+    "total": 4054337,
+    "cacheRead": 3847902,
+    "cacheWrite": 122651
+  }
+}

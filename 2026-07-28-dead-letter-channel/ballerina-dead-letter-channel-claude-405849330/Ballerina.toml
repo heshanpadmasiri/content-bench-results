@@ -1,0 +1,8 @@
+[package]
+org = "heshanp"
+name = "ballerina_dead_letter_channel_claude_405849330"
+version = "0.1.0"
+distribution = "2201.13.0"
+
+[build-options]
+observabilityIncluded = true

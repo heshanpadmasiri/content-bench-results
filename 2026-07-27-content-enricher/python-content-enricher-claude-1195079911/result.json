@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 3,
+  "task": "content-enricher",
+  "language": "python",
+  "harness": "claude",
+  "model": "opus",
+  "thinkingBudget": "high",
+  "promptTemplate": "Create a complete {{.Language}} HTTP server project in the empty working directory. Initialize the project with:\n\n```sh\n{{.InitializeCommand}}\n```\n\nThe project must expose all of these endpoints on the specified fixed ports:\n\n- `GET /health` on port `{{index .Ports 0}}`\n- `POST /messages` on port `{{index .Ports 0}}`\n\nEvery listed `GET /health` endpoint must return a successful 2xx response when its service is ready. Create every source and project file needed to initialize, build, and run the application.\n\nImplement the Content Enricher pattern at `POST /messages`.\n\n## Input\n\nEach request is a JSON object containing a `user` object with a non-empty string `id`. Other fields may appear anywhere and must be preserved in the enriched message. For example:\n\n```json\n{\n  \"messageId\": \"message-1042\",\n  \"user\": {\n    \"id\": \"user-1042\",\n    \"name\": \"Ada Lovelace\",\n    \"dateOfBirth\": \"1815-12-10\"\n  },\n  \"payload\": {\n    \"orderId\": \"order-73\"\n  }\n}\n```\n\nReject malformed JSON, a missing or invalid `user.id`, or any request that already contains either a top-level `address` field or a nested `user.address` field with HTTP 400. Do not query the database or call the downstream endpoint for a rejected request.\n\n## Database lookup\n\nPostgreSQL is already running with these connection details:\n\n- Host: `{{.DatabaseHost}}`\n- Port: `{{.DatabasePort}}`\n- Database: `{{.DatabaseName}}`\n- Username: `{{.DatabaseUser}}`\n- Password: `{{.DatabasePass}}`\n- Table: `{{.DatabaseTable}}`\n\nLook up the user by `user.id` in this table:\n\n```sql\nCREATE TABLE {{.DatabaseTable}} (\n    user_id TEXT PRIMARY KEY,\n    street TEXT NOT NULL,\n    city TEXT NOT NULL,\n    state TEXT NOT NULL,\n    postal_code TEXT NOT NULL,\n    country TEXT NOT NULL\n);\n```\n\nIf no row exists, return HTTP 404 without calling the downstream endpoint. If the database lookup fails, return HTTP 503.\n\nFor a found row, add this top-level field while preserving every original field and value:\n\n```json\n{\n  \"messageId\": \"message-1042\",\n  \"user\": {\n    \"id\": \"user-1042\",\n    \"name\": \"Ada Lovelace\",\n    \"dateOfBirth\": \"1815-12-10\"\n  },\n  \"payload\": {\n    \"orderId\": \"order-73\"\n  },\n  \"address\": {\n    \"street\": \"12 Example Street\",\n    \"city\": \"London\",\n    \"state\": \"Greater London\",\n    \"postalCode\": \"SW1A 1AA\",\n    \"country\": \"GB\"\n  }\n}\n```\n\nThe database is already populated with data. Query it at request time; do not hard-code users or addresses.\n\n## Downstream delivery\n\nPOST the complete enriched JSON body to this exact URL:\n\n```text\n{{.DownstreamURL}}\n```\n\nOnly the JSON body must be forwarded; incoming headers and query parameters do not need to be preserved.\n\n- If downstream returns any 2xx status, return HTTP 202 with an empty body.\n- If downstream returns a 4xx or 5xx status, relay its status and body.\n- If downstream cannot be reached, return HTTP 502.\n\nPostgreSQL and the downstream endpoint are already running and are owned by the benchmark. Use them directly. Never stop, kill, replace, reconfigure, or otherwise modify either backend. Do not leave the application running when finished because the benchmark starts and stops it for checks.\n\n\n\n{{.TaskPromptSuffix}}\n",
+  "run": 1,
+  "requestedRuns": 3,
+  "passed": true,
+  "corrections": 1,
+  "tokens": {
+    "input": 3046,
+    "output": 23798,
+    "total": 898363,
+    "cacheRead": 835631,
+    "cacheWrite": 35888
+  }
+}

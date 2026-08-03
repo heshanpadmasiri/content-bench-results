@@ -1,0 +1,8 @@
+[package]
+org = "heshanp"
+name = "ballerina_multi_consumer_claude_2793937141"
+version = "0.1.0"
+distribution = "2201.13.0"
+
+[build-options]
+observabilityIncluded = true

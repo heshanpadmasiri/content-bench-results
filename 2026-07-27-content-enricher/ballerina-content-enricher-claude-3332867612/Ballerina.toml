@@ -1,0 +1,8 @@
+[package]
+org = "heshanp"
+name = "ballerina_content_enricher_claude_3332867612"
+version = "0.1.0"
+distribution = "2201.13.0"
+
+[build-options]
+observabilityIncluded = true

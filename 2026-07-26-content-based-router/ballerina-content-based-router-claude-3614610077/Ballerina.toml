@@ -1,0 +1,8 @@
+[package]
+org = "heshanp"
+name = "ballerina_content_based_router_claude_3614610077"
+version = "0.1.0"
+distribution = "2201.13.0"
+
+[build-options]
+observabilityIncluded = true
